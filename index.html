@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#075273" />
+  <title>Зима глазами художников — вариант 2</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Nunito", system-ui, sans-serif;
+      color: #f9fcff;
+      background: #0c4660;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow: hidden;
+      background: #0c4660;
+    }
+
+    .poster {
+      position: relative;
+      isolation: isolate;
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #0c4660;
+    }
+
+    .cover-art {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .cover-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .cover-copy {
+      position: absolute;
+      z-index: 3;
+      inset: 7% 6% 21%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      text-shadow: 0 3px 22px rgba(0, 22, 38, 0.42);
+    }
+
+    .author {
+      margin: 0;
+      font-size: clamp(20px, 2.3vw, 32px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transform: translateY(3vh);
+    }
+
+    .title-group {
+      position: absolute;
+      top: 20%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .title-script {
+      font-family: "Caveat", cursive;
+      font-size: clamp(84px, 8.6vw, 160px);
+      font-weight: 700;
+      line-height: 0.82;
+    }
+
+    .title-eyes {
+      margin-top: 0.1em;
+      color: rgba(232, 243, 250, 0.95);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(30px, 2.5vw, 48px);
+      letter-spacing: 0.12em;
+    }
+
+    .title-group h1 {
+      margin: 0.06em 0 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(38px, 4.2vw, 78px);
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .description {
+      width: min(60vw, 860px);
+      margin: 0;
+      color: rgba(248, 250, 252, 0.94);
+      font-size: clamp(19px, 1.4vw, 27px);
+      line-height: 1.45;
+    }
+
+    .payment {
+      position: absolute;
+      z-index: 4;
+      display: inline-flex;
+      width: min(clamp(336px, 40.8vw, 504px), calc(100vw - 24px));
+      min-height: clamp(70px, 7.2vh, 98px);
+      align-items: center;
+      justify-content: center;
+      left: 50%;
+      bottom: clamp(32px, 7vh, 76px);
+      gap: 12px;
+      padding: 18px 34px;
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff 0%, #e8f7ff 100%);
+      box-shadow: 0 12px 35px rgba(0, 28, 46, 0.3), 0 0 28px rgba(214, 244, 255, 0.25);
+      color: #10425b;
+      font: 700 clamp(21.6px, 2.16vw, 28.8px)/1 "Nunito", system-ui, sans-serif;
+      text-decoration: none;
+      transform: translateX(-50%);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    @media (max-aspect-ratio: 3 / 4) {
+      .cover-copy {
+        inset: 8% 5% 22%;
+      }
+
+      .title-script {
+        font-size: clamp(88px, 26vw, 280px);
+      }
+
+      .title-eyes {
+        font-size: clamp(30px, 6vw, 64px);
+      }
+
+      .title-group h1 {
+        font-size: clamp(34px, 9.2vw, 102px);
+        letter-spacing: 0.06em;
+      }
+
+      .description {
+        position: absolute;
+        top: 65%;
+        width: min(52vw, 620px);
+        font-size: clamp(16px, 3vw, 34px);
+      }
+
+      .payment {
+        bottom: 24%;
+      }
+    }
+
+    @media (min-width: 501px) and (max-width: 600px) and (orientation: portrait) {
+      .payment {
+        bottom: 18%;
+      }
+    }
+
+    @media (max-width: 500px) and (orientation: portrait) {
+      .cover-copy {
+        inset: 8% 6% 26%;
+      }
+
+      .description {
+        top: 64%;
+        width: min(72vw, 360px);
+        font-size: clamp(15px, 4.4vw, 18px);
+      }
+
+      .payment {
+        bottom: 12%;
+      }
+    }
+
+    .payment:hover {
+      transform: translate(-50%, -2px);
+      box-shadow: 0 16px 38px rgba(0, 28, 46, 0.38), 0 0 32px rgba(214, 244, 255, 0.35);
+    }
+
+    .payment:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 5px;
+    }
+
+    .payment svg {
+      width: clamp(24px, 2.16vw, 28.8px);
+      height: clamp(24px, 2.16vw, 28.8px);
+      flex: 0 0 auto;
+    }
+
+    .svg-library {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .falling-flake {
+      position: absolute;
+      z-index: 2;
+      top: -8%;
+      left: var(--left);
+      width: var(--size);
+      height: auto;
+      overflow: visible;
+      color: rgba(255, 255, 255, 0.72);
+      fill: none;
+      pointer-events: none;
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+    }
+
+    .flake-one { --left: 12%; --size: clamp(14px, 2.6vw, 36px); --duration: 17s; --delay: -8s; --drift: 18px; }
+    .flake-two { --left: 27%; --size: clamp(12px, 1.8vw, 26px); --duration: 13s; --delay: -3s; --drift: -14px; }
+    .flake-three { --left: 43%; --size: clamp(17px, 3vw, 42px); --duration: 21s; --delay: -15s; --drift: 12px; }
+    .flake-four { --left: 59%; --size: clamp(14px, 2.1vw, 30px); --duration: 15s; --delay: -6s; --drift: -19px; }
+    .flake-five { --left: 76%; --size: clamp(12px, 1.6vw, 24px); --duration: 19s; --delay: -11s; --drift: 15px; }
+    .flake-six { --left: 90%; --size: clamp(16px, 2.5vw, 36px); --duration: 16s; --delay: -4s; --drift: -10px; }
+
+    @keyframes snowfall {
+      from {
+        top: -8%;
+        transform: translateX(0) rotate(0);
+      }
+      to {
+        top: 108%;
+        transform: translateX(var(--drift)) rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .falling-flake {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <picture class="cover-art" aria-hidden="true">
+      <source media="(max-aspect-ratio: 3 / 4)" srcset="assets/backg-mob.png" />
+      <img src="assets/backg-pc.png" alt="" />
+    </picture>
+
+    <div class="cover-copy">
+      <p class="author">Валерия Дегтярева</p>
+
+      <div class="title-group">
+        <span class="title-script">зима</span>
+        <span class="title-eyes">глазами</span>
+        <h1>Художников</h1>
+      </div>
+
+      <p class="description">
+        Готовый 5-дневный творческий проект для дошкольников: знакомим с зимой через живопись, игры и пошаговые мастер-классы.
+      </p>
+    </div>
+
+    <svg class="svg-library" aria-hidden="true">
+      <defs>
+        <symbol id="falling-snowflake" viewBox="0 0 100 100">
+          <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 8v84M14 29l72 42M14 71l72-42" />
+            <path d="m50 24-9-9m9 9 9-9m-9 61-9 9m9-9 9 9M32 39l-13 1m13-1-4-12m53 42-13-1m13 1 4-12M32 61l-13-1m13 1-4 12m53-42 13 1m-13-1 4-12" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <svg class="falling-flake flake-one" viewBox="0 0 100 100" aria-hidden="true"><use href="#falling-snowflake" /></svg>
+    <svg class="falling-flake flake-two" viewBox="0 0 100 100" aria-hidden="true"><use href="#falling-snowflake" /></svg>
+    <svg class="falling-flake flake-three" viewBox="0 0 100 100" aria-hidden="true"><use href="#falling-snowflake" /></svg>
+    <svg class="falling-flake flake-four" viewBox="0 0 100 100" aria-hidden="true"><use href="#falling-snowflake" /></svg>
+    <svg class="falling-flake flake-five" viewBox="0 0 100 100" aria-hidden="true"><use href="#falling-snowflake" /></svg>
+    <svg class="falling-flake flake-six" viewBox="0 0 100 100" aria-hidden="true"><use href="#falling-snowflake" /></svg>
+
+    <!-- Замените #payment-link на платёжную ссылку ЮKassa -->
+    <a class="payment" href="#payment-link">
+      <span>Оплатить картой</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</body>
+</html>
